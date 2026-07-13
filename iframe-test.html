@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Canva Embed Test</title>
+    <style>
+      /* Simulate a Canva slide */
+      body {
+        margin: 0;
+        background: #1a0a00;           /* dark wedding tone */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        font-family: Georgia, serif;
+      }
+
+      /* Mimic the Canva vinyl graphic area */
+      .canva-mock {
+        position: relative;
+        width: 320px;
+        height: 320px;
+      }
+
+      /* The "vinyl + CLICK TO LISTEN" graphic Canva already shows */
+      .canva-vinyl-img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: radial-gradient(circle, #3a1a00, #0d0604);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: rgba(255,220,170,0.8);
+        font-size: 14px;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        box-shadow: 0 8px 40px rgba(0,0,0,0.7);
+        user-select: none;
+        pointer-events: none;
+      }
+
+      /* The embedded iframe sits on top — transparent, same size */
+      iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: none;
+        background: transparent;
+        overflow: hidden;
+        border-radius: 50%;   /* optional: limit click zone to circle */
+      }
+
+      /* Debug indicator */
+      #status {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        color: rgba(255,220,170,0.6);
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+
+    <div class="canva-mock">
+      <!-- This is what Canva already renders (your vinyl graphic) -->
+      <div class="canva-vinyl-img">Click to Listen</div>
+
+      <!-- Your invisible music iframe sits over it -->
+      <iframe
+        src="http://localhost:5500/index.html"
+        allowtransparency="true"
+        scrolling="no"
+        title="Wedding Music"
+        allow="autoplay"
+      ></iframe>
+    </div>
+
+    <p id="status">Click the vinyl to test — background should remain fully visible</p>
+
+  </body>
+</html>
